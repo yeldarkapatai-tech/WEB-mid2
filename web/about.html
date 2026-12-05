@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- ОРТАҚ ЖОБА: 1-Адам — Главная; 2-Адам — Туры; 3-Адам — О нас; 4-Адам — временные Контакты. -->
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="Almaty Travel — туры и путешествия в Таиланд, Дубай, Майами и другие страны." name="description"/>
+  <title>
+   О нас — Almaty Travel
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/about.css" rel="stylesheet"/>
+  <!-- 3-Адам: стили для этой страницы — css/about.css -->
+ </head>
+ <body>
+  <!-- РАЗДЕЛЕНИЕ РАБОТЫ ПО УЧАСТНИКАМ: комментарии видны только в коде, не на сайте. -->
+  <!-- ОБЩИЙ HEADER: 1-Адам. Одинаковый на всех страницах. -->
+  <header class="header">
+   <div class="container header-inner">
+    <a class="logo" href="index.html">
+     Almaty Travel
+    </a>
+    <!-- Меню для телефона работает через CSS, без JavaScript. -->
+    <input class="burger-checkbox" id="burger" type="checkbox"/>
+    <label aria-label="Открыть меню" class="burger" for="burger">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </label>
+    <nav class="nav">
+     <ul class="nav-list">
+      <li>
+       <a class="nav-link" href="index.html">
+        Главная
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" href="tours.html">
+        Туры
+       </a>
+      </li>
+      <li>
+       <a aria-current="page" class="nav-link active" href="about.html">
+        О нас
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" href="contacts.html">
+        Контакты
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <a class="header-phone" href="tel:+77270000000">
+     +7 727 000 00 00
+    </a>
+   </div>
+  </header>
+  <main>
+   <!-- 3-Адам: О нас — Компас — начало основной части страницы. -->
+   <section class="section about-history">
+    <div class="container">
+     <p class="about-eyebrow">
+      О НАС
+     </p>
+     <h1 class="about-title">
+      Мы любим путешествовать
+      <span>
+       и помогать в этом другим
+      </span>
+     </h1>
+     <p class="about-intro">
+      «Almaty Travel» — небольшое агентство из Алматы. Мы не продаём
+                    «горящие путёвки» ради плана, а подбираем поездки так, как
+                    подбирали бы себе или близким.
+     </p>
+     <article class="about-row">
+      <div class="about-photo">
+       <span aria-hidden="true" class="about-photo-emoji">
+        🧭
+       </span>
+      </div>
+      <div class="about-text">
+       <h2 class="about-heading">
+        С чего всё началось
+       </h2>
+       <p>
+        Мы начали с простой идеи: путешествия должны быть интересными, понятными и удобными. Нам хотелось помогать людям находить поездки, которые подходят именно им.
+       </p>
+       <p>
+        Так мы поняли, что лучшая реклама — путешествие,
+                            после которого человек говорит «хочу ещё».
+       </p>
+      </div>
+     </article>
+     <article class="about-row about-row-reverse">
+      <div class="about-photo">
+       <span aria-hidden="true" class="about-photo-emoji">
+        👥
+       </span>
+      </div>
+      <div class="about-text">
+       <h2 class="about-heading">
+        Команда, которая сама ездит
+       </h2>
+       <p>
+        Нам важно хорошо разбираться в направлениях, которые мы предлагаем, и помогать путешественникам выбирать отели и экскурсии.
+       </p>
+       <p>
+        Мы стремимся оставаться на связи и отвечать на вопросы до начала поездки и во время путешествия.
+       </p>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="section section-alt about-process">
+    <div class="container">
+     <p class="about-eyebrow">
+      ПРИНЦИПЫ РАБОТЫ
+     </p>
+     <h2 class="about-subtitle">
+      Как мы
+      <span>
+       работаем
+      </span>
+     </h2>
+     <ol class="about-steps">
+      <li class="about-step">
+       <span class="about-step-number">
+        1
+       </span>
+       <div class="about-step-body">
+        <h3>
+         Слушаем, а не продаём
+        </h3>
+        <p>
+         Сначала разговор: куда хочется, с кем едете, какой
+                                бюджет и что для вас идеальный отдых. Никаких
+                                готовых шаблонов.
+        </p>
+       </div>
+      </li>
+      <li class="about-step">
+       <span class="about-step-number">
+        2
+       </span>
+       <div class="about-step-body">
+        <h3>
+         Подбираем варианты
+        </h3>
+        <p>
+         Предлагаем два-три маршрута с понятной разницей в цене
+                                и впечатлениях, чтобы вы выбирали, а не гадали.
+        </p>
+       </div>
+      </li>
+      <li class="about-step">
+       <span class="about-step-number">
+        3
+       </span>
+       <div class="about-step-body">
+        <h3>
+         Считаем честно
+        </h3>
+        <p>
+         Называем итоговую стоимость сразу: перелёт, отель,
+                                трансфер, страховка. Всё прописываем в договоре.
+        </p>
+       </div>
+      </li>
+      <li class="about-step">
+       <span class="about-step-number">
+        4
+       </span>
+       <div class="about-step-body">
+        <h3>
+         Готовим к поездке
+        </h3>
+        <p>
+         Напоминаем про документы, визы и страховку, делимся
+                                советами по погоде, одежде и местным правилам.
+        </p>
+       </div>
+      </li>
+      <li class="about-step">
+       <span class="about-step-number">
+        5
+       </span>
+       <div class="about-step-body">
+        <h3>
+         Остаёмся на связи
+        </h3>
+        <p>
+         Если что-то пошло не так в пути, вы пишете или звоните
+                                своему менеджеру, и мы решаем вопрос вместе с партнёрами.
+        </p>
+       </div>
+      </li>
+     </ol>
+    </div>
+   </section>
+   <!-- 3-Адам: конец основной части страницы. -->
+  </main>
+  <!-- ОБЩИЙ FOOTER: 1-Адам. Одинаковый на всех страницах. -->
+  <footer class="footer">
+   <div class="container footer-inner">
+    <div class="footer-col">
+     <p class="logo">
+      Almaty Travel
+     </p>
+     <p>
+      Туристическое агентство в Алматы.
+     </p>
+     <p>
+      © 2026 Almaty Travel
+     </p>
+    </div>
+    <div class="footer-col">
+     <h4 class="footer-title">
+      Страницы
+     </h4>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="tours.html">
+      Туры
+     </a>
+     <a href="about.html">
+      О нас
+     </a>
+     <a href="contacts.html">
+      Контакты
+     </a>
+    </div>
+    <div class="footer-col">
+     <h4 class="footer-title">
+      Связаться
+     </h4>
+     <a href="tel:+77270000000">
+      +7 727 000 00 00
+     </a>
+     <a href="mailto:hello@kompas.kz">
+      almatytravel@narxoz.kz
+     </a>
+     <a href="https://www.instagram.com/">
+      Instagram
+     </a>
+     <a href="https://www.tiktok.com/">
+      TikTok
+     </a>
+    </div>
+   </div>
+  </footer>
+ </body>
+</html>
+

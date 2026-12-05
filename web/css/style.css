@@ -1,0 +1,144 @@
+/* 1-Адам: ОБЩИЕ СТИЛИ. Один header и footer на все страницы команды. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1D2B3A;
+    background-color: #F7FAFB;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Unbounded", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.button {
+    display: inline-block;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 999px;
+    font: 700 1rem "Manrope", Arial, sans-serif;
+    text-align: center;
+    color: #1D2B3A;
+    background-color: #F2B33D;
+    cursor: pointer;
+}
+.button:hover { background-color: #E09F22; }
+a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offset: 3px; }
+
+/* Общий header */
+.header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #DCE7EA;
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+.logo {
+    font-family: "Unbounded", Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0E5E6F;
+}
+.nav-list { display: flex; gap: 40px; }
+.nav-link {
+    display: inline-block;
+    padding: 8px 0;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+}
+.nav-link:hover, .nav-link.active { border-bottom-color: #F2B33D; }
+.header-phone { font-weight: 700; color: #0E5E6F; }
+.burger-checkbox { display: none; }
+.burger { display: none; }
+
+/* Общий footer */
+.footer {
+    padding: 56px 0;
+    background-color: #1D2B3A;
+    color: #C9D4DA;
+}
+.footer-inner { display: flex; justify-content: space-between; gap: 32px; }
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 280px;
+}
+.footer-col .logo, .footer-title { color: #FFFFFF; }
+.footer-title { font-size: 1rem; margin-bottom: 4px; }
+.footer a:hover { color: #F2B33D; }
+
+@media (max-width: 1024px) {
+    .header-phone { display: none; }
+}
+
+@media (max-width: 767px) {
+    .header-inner { height: 64px; }
+    .logo { font-size: 1.25rem; }
+    .burger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        cursor: pointer;
+    }
+    .burger span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: #1D2B3A;
+    }
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid #DCE7EA;
+        box-shadow: 0 12px 24px rgba(29, 43, 58, 0.12);
+    }
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        width: 90%;
+        margin: 0 auto;
+        padding: 8px 0 16px;
+    }
+    .nav-link { display: block; padding: 14px 0; }
+    .burger-checkbox:checked ~ .nav { display: block; }
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-col { align-items: center; }
+}
+
+/* Общая мелкая настройка адаптива для четырёх пунктов меню. */
+@media (max-width: 900px) and (min-width: 768px) {
+  .nav-list { gap: 18px; }
+  .logo { font-size: 1.3rem; }
+}

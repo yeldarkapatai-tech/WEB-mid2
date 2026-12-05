@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<!-- ОРТАҚ ЖОБА: 1-Адам — Главная; 2-Адам — Туры; 3-Адам — О нас; 4-Адам — временные Контакты. -->
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="Компас — туры и путешествия в Таиланд, Дубай, Майами и другие страны." name="description"/>
+  <title>
+   Туры — Almaty Travel
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/tours.css" rel="stylesheet"/>
+  <!-- 2-Адам: стили для этой страницы — css/tours.css -->
+ </head>
+ <body>
+  <!-- РАЗДЕЛЕНИЕ РАБОТЫ ПО УЧАСТНИКАМ: комментарии видны только в коде, не на сайте. -->
+  <!-- ОБЩИЙ HEADER: 1-Адам. Одинаковый на всех страницах. -->
+  <header class="header">
+   <div class="container header-inner">
+    <a class="logo" href="index.html">
+     Almaty Travel
+    </a>
+    <!-- Меню для телефона работает через CSS, без JavaScript. -->
+    <input class="burger-checkbox" id="burger" type="checkbox"/>
+    <label aria-label="Открыть меню" class="burger" for="burger">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </label>
+    <nav class="nav">
+     <ul class="nav-list">
+      <li>
+       <a class="nav-link" href="index.html">
+        Главная
+       </a>
+      </li>
+      <li>
+       <a aria-current="page" class="nav-link active" href="tours.html">
+        Туры
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" href="about.html">
+        О нас
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" href="contacts.html">
+        Контакты
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <a class="header-phone" href="tel:+77270000000">
+     +7 727 000 00 00
+    </a>
+   </div>
+  </header>
+  <main>
+   <!-- 2-Адам: Туры — Компас — начало основной части страницы. -->
+   <section class="tours-catalog">
+    <div class="container">
+     <p class="tours-eyebrow">
+      КУДА ПОЕХАТЬ
+     </p>
+     <h1 class="tours-title">
+      Наши
+      <span>
+       туры
+      </span>
+     </h1>
+     <p class="tours-intro">
+      Море, большие города и древние площади. Выберите направление,
+                    а даты, отель и перелёт мы подберём под вас.
+     </p>
+     <div class="tours-list">
+      <article class="tours-card">
+       <div class="tours-photo">
+        <img alt="Пляж и море в Таиланде" src="img/hero-thailand.jpg"/>
+        <span class="tours-tag">
+         Азия
+        </span>
+       </div>
+       <div class="tours-body">
+        <h3 class="tours-name">
+         Таиланд
+        </h3>
+        <p class="tours-meta">
+         8 ночей · перелёт включён
+        </p>
+        <p class="tours-text">
+         Бирюзовые бухты, острова и спокойный пляжный отдых в тёплом море.
+        </p>
+        <div class="tours-foot">
+         <span class="tours-price">
+          от 420 000 ₸
+         </span>
+         <a class="button tours-button" href="contacts.html">
+          Оставить заявку
+         </a>
+        </div>
+       </div>
+      </article>
+      <article class="tours-card">
+       <div class="tours-photo">
+        <img alt="Дубай" src="img/dubai-backup.png"/>
+        <span class="tours-tag">
+         ОАЭ
+        </span>
+       </div>
+       <div class="tours-body">
+        <h3 class="tours-name">
+         Дубай
+        </h3>
+        <p class="tours-meta">
+         6 ночей · отель 4★
+        </p>
+        <p class="tours-text">
+         Небоскрёбы, пляжи Джумейры и шопинг. Яркий отпуск в большом городе.
+        </p>
+        <div class="tours-foot">
+         <span class="tours-price">
+          от 380 000 ₸
+         </span>
+         <a class="button tours-button" href="contacts.html">
+          Оставить заявку
+         </a>
+        </div>
+       </div>
+      </article>
+      <article class="tours-card">
+       <div class="tours-photo">
+        <img alt="Майами" src="img/miami-backup.png"/>
+        <span class="tours-tag">
+         США
+        </span>
+       </div>
+       <div class="tours-body">
+        <h3 class="tours-name">
+         Майами
+        </h3>
+        <p class="tours-meta">
+         8 ночей · перелёт с пересадкой
+        </p>
+        <p class="tours-text">
+         Океан, пальмы и атмосфера Саут-Бич. Для тех, кто мечтает о США.
+        </p>
+        <div class="tours-foot">
+         <span class="tours-price">
+          от 850 000 ₸
+         </span>
+         <a class="button tours-button" href="contacts.html">
+          Оставить заявку
+         </a>
+        </div>
+       </div>
+      </article>
+      <article class="tours-card">
+       <div class="tours-photo">
+        <img alt="Иллюстрация Турции" src="img/turkey.jpg"/>
+        <span class="tours-tag">
+         Средиземноморье
+        </span>
+       </div>
+       <div class="tours-body">
+        <h3 class="tours-name">
+         Турция
+        </h3>
+        <p class="tours-meta">
+         7 ночей · «всё включено»
+        </p>
+        <p class="tours-text">
+         Тёплое море, отель на первой линии и экскурсии по желанию.
+        </p>
+        <div class="tours-foot">
+         <span class="tours-price">
+          от 310 000 ₸
+         </span>
+         <a class="button tours-button" href="contacts.html">
+          Оставить заявку
+         </a>
+        </div>
+       </div>
+      </article>
+      <article class="tours-card">
+       <div class="tours-photo">
+        <img alt="Иллюстрация Грузии" src="img/georgia.jpg"/>
+        <span class="tours-tag">
+         Кавказ
+        </span>
+       </div>
+       <div class="tours-body">
+        <h3 class="tours-name">
+         Грузия
+        </h3>
+        <p class="tours-meta">
+         5 дней · экскурсии
+        </p>
+        <p class="tours-text">
+         Старый Тбилиси, горы и грузинское вино. Короткая поездка на выходные.
+        </p>
+        <div class="tours-foot">
+         <span class="tours-price">
+          от 195 000 ₸
+         </span>
+         <a class="button tours-button" href="contacts.html">
+          Оставить заявку
+         </a>
+        </div>
+       </div>
+      </article>
+      <article class="tours-card">
+       <div class="tours-photo">
+        <img alt="Иллюстрация Самарканда" src="img/samarkand.jpg"/>
+        <span class="tours-tag">
+         Узбекистан
+        </span>
+       </div>
+       <div class="tours-body">
+        <h3 class="tours-name">
+         Самарканд
+        </h3>
+        <p class="tours-meta">
+         4 дня · скоростной поезд
+        </p>
+        <p class="tours-text">
+         Площадь Регистан и восточные базары. Поездка с местным гидом.
+        </p>
+        <div class="tours-foot">
+         <span class="tours-price">
+          от 160 000 ₸
+         </span>
+         <a class="button tours-button" href="contacts.html">
+          Оставить заявку
+         </a>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="tours-dates">
+    <div class="container">
+     <p class="tours-eyebrow">
+      РАСПИСАНИЕ
+     </p>
+     <h2 class="tours-subtitle">
+      Ближайшие
+      <span>
+       даты
+      </span>
+     </h2>
+     <div class="tours-table-wrap">
+      <table class="tours-table">
+       <thead>
+        <tr>
+         <th>
+          Тур
+         </th>
+         <th>
+          Даты
+         </th>
+         <th>
+          Длительность
+         </th>
+         <th>
+          Свободных мест
+         </th>
+         <th>
+          Цена
+         </th>
+         <th>
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Самарканд
+         </td>
+         <td>
+          6–9 ноября
+         </td>
+         <td>
+          4 дня
+         </td>
+         <td>
+          9
+         </td>
+         <td>
+          160 000 ₸
+         </td>
+         <td>
+          <a class="tours-link" href="contacts.html">
+           Записаться
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Грузия
+         </td>
+         <td>
+          14–19 ноября
+         </td>
+         <td>
+          5 дней
+         </td>
+         <td>
+          12
+         </td>
+         <td>
+          195 000 ₸
+         </td>
+         <td>
+          <a class="tours-link" href="contacts.html">
+           Записаться
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Турция
+         </td>
+         <td>
+          20–27 ноября
+         </td>
+         <td>
+          7 ночей
+         </td>
+         <td>
+          14
+         </td>
+         <td>
+          310 000 ₸
+         </td>
+         <td>
+          <a class="tours-link" href="contacts.html">
+           Записаться
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Дубай
+         </td>
+         <td>
+          4–10 декабря
+         </td>
+         <td>
+          6 ночей
+         </td>
+         <td>
+          6
+         </td>
+         <td>
+          380 000 ₸
+         </td>
+         <td>
+          <a class="tours-link" href="contacts.html">
+           Записаться
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Таиланд
+         </td>
+         <td>
+          12–20 декабря
+         </td>
+         <td>
+          8 ночей
+         </td>
+         <td>
+          8
+         </td>
+         <td>
+          420 000 ₸
+         </td>
+         <td>
+          <a class="tours-link" href="contacts.html">
+           Записаться
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Майами
+         </td>
+         <td>
+          27 декабря – 4 января
+         </td>
+         <td>
+          8 ночей
+         </td>
+         <td>
+          4
+         </td>
+         <td>
+          850 000 ₸
+         </td>
+         <td>
+          <a class="tours-link" href="contacts.html">
+           Записаться
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <p class="tours-note">
+      Цены, даты и количество мест приведены как пример для учебного проекта.
+     </p>
+    </div>
+   </section>
+   <!-- 2-Адам: конец основной части страницы. -->
+  </main>
+  <!-- ОБЩИЙ FOOTER: 1-Адам. Одинаковый на всех страницах. -->
+  <footer class="footer">
+   <div class="container footer-inner">
+    <div class="footer-col">
+     <p class="logo">
+      Almaty Travel
+     </p>
+     <p>
+      Туристическое агентство в Алматы.
+     </p>
+     <p>
+      © 2026 Almaty Travel
+     </p>
+    </div>
+    <div class="footer-col">
+     <h4 class="footer-title">
+      Страницы
+     </h4>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="tours.html">
+      Туры
+     </a>
+     <a href="about.html">
+      О нас
+     </a>
+     <a href="contacts.html">
+      Контакты
+     </a>
+    </div>
+    <div class="footer-col">
+     <h4 class="footer-title">
+      Связаться
+     </h4>
+     <a href="tel:+77270000000">
+      +7 727 000 00 00
+     </a>
+     <a href="mailto:hello@kompas.kz">
+      almatytravel@narxoz.kz
+     </a>
+     <a href="https://www.instagram.com/">
+      Instagram
+     </a>
+     <a href="https://www.tiktok.com/">
+      TikTok
+     </a>
+    </div>
+   </div>
+  </footer>
+ </body>
+</html>
+

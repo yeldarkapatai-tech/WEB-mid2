@@ -1,0 +1,225 @@
+/* 2-Адам: Страница «Туры». Все классы начинаются с tours-. */
+/* Общие шапка, подвал, шрифты и кнопка .button остаются в style.css. */
+
+/* Маленькая надпись над заголовками */
+.tours-eyebrow {
+    color: #0E5E6F;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.tours-title {
+    font-size: 3rem;
+    color: #163647;
+    margin-bottom: 20px;
+}
+
+.tours-subtitle {
+    font-size: 2.5rem;
+    color: #163647;
+    margin-bottom: 40px;
+}
+
+.tours-title span,
+.tours-subtitle span {
+    color: #0E7A86;
+}
+
+.tours-intro {
+    max-width: 560px;
+    margin-bottom: 48px;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #536B78;
+}
+
+/* 1. КАТАЛОГ: 3 карточки в ряд, между ними 2 промежутка по 24px */
+.tours-catalog {
+    padding: 72px 0 96px;
+    background: linear-gradient(120deg, #EDF8F9, #FFFAF2);
+}
+
+.tours-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.tours-card {
+    width: calc((100% - 2 * 24px) / 3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #DCE7EA;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px #102F3A14;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tours-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px #0E5E6F30;
+}
+
+/* Фото 4:3. Пока картинки нет, виден градиент. */
+.tours-photo {
+    position: relative;
+    height: 220px;
+    background: linear-gradient(135deg, #BFE3E0, #0E7A86);
+}
+
+.tours-photo img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tours-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 7px 14px;
+    background: #FFFFFF;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #0E5E6F;
+    text-transform: uppercase;
+}
+
+/* Тело карточки: колонка, цена и кнопка прижаты вниз через margin-top: auto */
+.tours-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.tours-name {
+    font-size: 1.5rem;
+    color: #163647;
+    margin-bottom: 8px;
+}
+
+.tours-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0E7A86;
+    margin-bottom: 12px;
+}
+
+.tours-text {
+    color: #647782;
+    line-height: 1.7;
+}
+
+.tours-foot {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tours-price {
+    font-family: "Unbounded", Arial, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #0E5E6F;
+}
+
+.tours-button {
+    padding: 12px 20px;
+    font-size: 0.875rem;
+}
+
+/* 2. БЛИЖАЙШИЕ ДАТЫ: таблица внутри обёртки с прокруткой */
+.tours-dates {
+    padding: 96px 0;
+    background: #FFFFFF;
+}
+
+.tours-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #DCE7EA;
+    border-radius: 24px;
+}
+
+.tours-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+.tours-table th,
+.tours-table td {
+    padding: 16px 22px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tours-table th {
+    background: #0E5E6F;
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.tours-table tbody tr:nth-child(even) {
+    background: #F1F8F8;
+}
+
+.tours-table tbody tr:hover {
+    background: #FFF3D7;
+}
+
+.tours-table td:first-child {
+    font-weight: 800;
+    color: #163647;
+}
+
+.tours-link {
+    font-weight: 800;
+    color: #0E5E6F;
+    border-bottom: 2px solid #F2B33D;
+}
+
+/* ПЛАНШЕТ: до 1024px, 2 в ряд (1 промежуток 24px) */
+@media (max-width: 1024px) {
+    .tours-catalog,
+    .tours-dates {
+        padding: 70px 0;
+    }
+
+    .tours-title { font-size: 2.4rem; }
+    .tours-subtitle { font-size: 2rem; }
+    .tours-card { width: calc((100% - 24px) / 2); }
+}
+
+/* ТЕЛЕФОН: до 767px, 1 в ряд. Идёт ниже планшета, поэтому побеждает. */
+@media (max-width: 767px) {
+    .tours-catalog,
+    .tours-dates {
+        padding: 48px 0;
+    }
+
+    .tours-eyebrow { font-size: 0.65rem; letter-spacing: 1px; }
+    .tours-title { font-size: 1.9rem; }
+    .tours-subtitle { font-size: 1.6rem; margin-bottom: 28px; }
+    .tours-intro { font-size: 1rem; margin-bottom: 32px; }
+    .tours-card { width: 100%; }
+    .tours-body { padding: 20px; }
+    .tours-button { width: 100%; }
+    .tours-price { font-size: 1.25rem; }
+}
+
+.tours-note { margin-top: 18px; font-size: 0.875rem; color: #647782; }
