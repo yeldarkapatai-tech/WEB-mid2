@@ -100,6 +100,7 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 @media (max-width: 767px) {
     .header-inner { height: 64px; }
     .logo { font-size: 1.25rem; }
+    .header-inner > .burger { margin-left: auto; }
     .burger {
         display: flex;
         flex-direction: column;

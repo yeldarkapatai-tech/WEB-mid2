@@ -440,10 +440,6 @@
 
 /* Телефон */
 @media (max-width: 767px) {
-    .header-inner > .burger {
-        margin-left: auto;
-    }
-
     .about-history,
     .about-process {
         padding: 52px 0;
