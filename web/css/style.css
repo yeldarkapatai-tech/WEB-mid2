@@ -287,6 +287,7 @@ body.dark .nav-link.active { border-bottom-color: #F2B33D; }
         display: flex;
         flex-direction: column;
         gap: 6px;
+        margin-left: auto;
         padding: 10px;
         cursor: pointer;
     }
