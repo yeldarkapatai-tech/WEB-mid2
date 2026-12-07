@@ -1,4 +1,4 @@
-/* 1-Адам: Главная страница. Все стили начинаются с home-. */
+/* Только главная страница. Все классы начинаются с home-. */
 /* Общие шапка, подвал, шрифты и кнопка остаются в style.css. */
 
 /* Маленькая надпись над заголовками */
@@ -194,17 +194,18 @@
     background-position: center;
 }
 
-/* Все фотографии лежат в папке img — сайт работает без интернета. */
+/* Карточки Таиланда, Дубая и Майами: фото + запасная локальная картинка.
+   Если интернет недоступен, вместо пустоты появится изображение из папки img. */
 .home-thailand .home-destination-link {
     background-image: linear-gradient(to top, #071C29CC, #071C2900 66%), url("../img/hero-thailand.jpg");
 }
 
 .home-dubai .home-destination-link {
-    background-image: linear-gradient(to top, #071C29DD, #071C2900 66%), url("../img/dubai-backup.png");
+    background-image: linear-gradient(to top, #071C29DD, #071C2900 66%), url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c"), url("../img/dubai-backup.png");
 }
 
 .home-miami .home-destination-link {
-    background-image: linear-gradient(to top, #071C29DD, #071C2900 66%), url("../img/miami-backup.png");
+    background-image: linear-gradient(to top, #071C29DD, #071C2900 66%), url("https://images.unsplash.com/photo-1752014613771-7afd0d131b9c"), url("../img/miami-backup.png");
 }
 
 .home-destination-number {
@@ -387,7 +388,7 @@
 }
 
 /* ПЛАНШЕТ: до 1024px */
-@media (max-width: 1023px) {
+@media (max-width: 1024px) {
     .home-hero,
     .home-destinations,
     .home-why,
@@ -455,3 +456,22 @@
     .home-quote-sign { font-size: 4rem; height: 65px; }
     .home-review-quote { font-size: 1.1rem; line-height: 1.8; }
 }
+
+/* Scroll to top */
+html { scroll-behavior: smooth; }
+.top-button {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #F2B33D;
+    color: #163647;
+    font-size: 26px;
+    cursor: pointer;
+}
+.top-button.show { display: block; }

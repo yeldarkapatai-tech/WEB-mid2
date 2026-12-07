@@ -1,90 +1,85 @@
-// R3: карточки создаются из массива данных и обновляются по поиску и категории.
-const listElement = document.querySelector("#tours-list");
-const searchInput = document.querySelector("#tours-search");
-const filterButtons = document.querySelectorAll(".tours-filter");
-const emptyMessage = document.querySelector("#tours-empty");
-const sortSelect = document.querySelector("#tours-sort");
+// R3 · Карточки из данных с поиском и фильтром (страница «Туры»).
+// Карточки не написаны в HTML: их создаёт JavaScript из массива tours (data.js).
 
+// 1. Находим элементы на странице
+const listElement = document.getElementById("tours-list");
+const searchInput = document.getElementById("tours-search");
+const filterButtons = document.querySelectorAll(".tours-filter");
+const emptyMessage = document.getElementById("tours-empty");
+
+// 2. Текущее состояние: выбранная категория и текст поиска
 let activeCategory = "all";
 let searchText = "";
-let sortOrder = "default";
 
-function createTextElement(tagName, className, text) {
-    const element = document.createElement(tagName);
+// Создаёт элемент с классом и текстом. textContent безопасен (не innerHTML).
+function createElementWithText(tag, className, text) {
+    const element = document.createElement(tag);
     element.className = className;
     element.textContent = text;
     return element;
 }
 
-function createTourCard(tour) {
+// Собирает одну карточку тура из объекта
+function createCard(tour) {
     const card = document.createElement("article");
     card.className = "tours-card";
 
     const photo = document.createElement("div");
     photo.className = "tours-photo";
-
     if (tour.image) {
         const image = document.createElement("img");
         image.src = tour.image;
-        image.alt = tour.imageAlt;
+        image.alt = "";
         image.loading = "lazy";
         photo.append(image);
-    } else {
-        photo.append(createTextElement("span", "tours-photo-placeholder", "✦"));
     }
-
-    photo.append(createTextElement("span", "tours-tag", tour.region));
+    photo.append(createElementWithText("span", "tours-tag", tour.region));
 
     const body = document.createElement("div");
     body.className = "tours-body";
 
     const foot = document.createElement("div");
     foot.className = "tours-foot";
-
-    const bookingLink = createTextElement("a", "button tours-button", "Оставить заявку");
-    bookingLink.href = "contacts.html";
-
+    const link = createElementWithText("a", "button tours-button", "Оставить заявку");
+    link.href = "contacts.html";
     foot.append(
-        createTextElement("span", "tours-price", `от ${tour.price.toLocaleString("ru-RU")} ₸`),
-        bookingLink
+        createElementWithText("span", "tours-price", "от " + tour.price.toLocaleString("ru-RU") + " ₸"),
+        link
     );
+
     body.append(
-        createTextElement("h2", "tours-name", tour.name),
-        createTextElement("p", "tours-meta", tour.meta),
-        createTextElement("p", "tours-text", tour.description),
+        createElementWithText("h3", "tours-name", tour.name),
+        createElementWithText("p", "tours-meta", tour.meta),
+        createElementWithText("p", "tours-text", tour.description),
         foot
     );
+
     card.append(photo, body);
     return card;
 }
 
+// Выбирает туры, подходящие под категорию и поиск
 function getVisibleTours() {
-    const query = searchText.trim().toLocaleLowerCase("ru");
-    const visibleTours = tours.filter((tour) => {
+    const query = searchText.trim().toLowerCase();
+    return tours.filter((tour) => {
         const matchesCategory = activeCategory === "all" || tour.category === activeCategory;
-        const searchableText = `${tour.name} ${tour.region}`.toLocaleLowerCase("ru");
-        return matchesCategory && searchableText.includes(query);
+        const matchesSearch = tour.name.toLowerCase().includes(query)
+            || tour.region.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
     });
-
-    if (sortOrder === "price-asc") {
-        visibleTours.sort((first, second) => first.price - second.price);
-    } else if (sortOrder === "price-desc") {
-        visibleTours.sort((first, second) => second.price - first.price);
-    } else if (sortOrder === "name-asc") {
-        visibleTours.sort((first, second) => first.name.localeCompare(second.name, "ru"));
-    } else if (sortOrder === "name-desc") {
-        visibleTours.sort((first, second) => second.name.localeCompare(first.name, "ru"));
-    }
-
-    return visibleTours;
 }
 
+// Перерисовывает список и показывает сообщение, если ничего не найдено
 function renderCards() {
     const visibleTours = getVisibleTours();
-    listElement.replaceChildren(...visibleTours.map(createTourCard));
+    listElement.textContent = "";
+    visibleTours.forEach((tour) => {
+        listElement.append(createCard(tour));
+    });
     emptyMessage.classList.toggle("show", visibleTours.length === 0);
 }
 
+// 3. События
 searchInput.addEventListener("input", () => {
     searchText = searchInput.value;
     renderCards();
@@ -93,19 +88,12 @@ searchInput.addEventListener("input", () => {
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         activeCategory = button.dataset.category;
-        filterButtons.forEach((filterButton) => {
-            const isActive = filterButton === button;
-            filterButton.classList.toggle("active", isActive);
-            filterButton.setAttribute("aria-pressed", String(isActive));
+        filterButtons.forEach((item) => {
+            item.classList.toggle("active", item === button);
         });
         renderCards();
     });
 });
 
-// Дополнительная функция: сортировка карточек по цене или названию в обоих направлениях.
-sortSelect.addEventListener("change", () => {
-    sortOrder = sortSelect.value;
-    renderCards();
-});
-
+// 4. Первый показ карточек при загрузке страницы
 renderCards();

@@ -1,81 +1,95 @@
-// R4: проверяем контактные данные и число путешественников без отправки формы на сервер.
-const contactForm = document.querySelector(".contacts-special-form");
-const nameField = document.querySelector("#name");
-const contactField = document.querySelector("#contact");
-const guestsField = document.querySelector("#guests");
-const wishesField = document.querySelector("#wishes");
-const successMessage = document.querySelector("#form-success");
-const wishesCounter = document.querySelector("#wishes-count");
+const form=document.querySelector("#request-form");
+const success=document.querySelector("#form-success");
+const fields=[
+    form.elements.name,
+    form.elements.phone,
+    form.elements.email,
+    form.elements.date,
+    form.elements.guests,
+];
+const requiredMessages={
+    name:"Пожалуйста, введите имя.",
+    phone:"Пожалуйста, введите телефон.",
+    email:"Пожалуйста, введите e-mail.",
+    date:"Выберите дату поездки.",
+    guests:"Укажите количество человек.",
+};
 
-function setFieldError(field, message) {
-    const errorElement = document.querySelector(`#${field.id}-error`);
-    errorElement.textContent = message;
-    field.setAttribute("aria-invalid", String(message.length > 0));
+function checkCustomRules(field){
+    field.setCustomValidity("");
+    if(field.name==="name"&&field.value.trim()===""){
+        field.setCustomValidity(requiredMessages.name);
+    }
+
+    const today=new Date().toISOString().slice(0,10);
+    if(field.name==="date"&&field.value!==""&&field.value<today){
+        field.setCustomValidity("Выберите дату,начиная с сегодняшней");
+    }
 }
 
-function isValidContact(value) {
-    const trimmedValue = value.trim();
-    const digits = trimmedValue.replace(/\D/g, "");
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedValue);
-    const isPhone = /^[+]?[0-9\s()-]+$/.test(trimmedValue)
-        && digits.length >= 7
-        && digits.length <= 15;
-    const isTelegram = /^@[A-Za-z0-9_]{5,32}$/.test(trimmedValue);
-    return isEmail || isPhone || isTelegram;
+function messageFor(field){
+    const v = field.validity;
+    if (v.valid) return "";
+    if (v.valueMissing) return requiredMessages[field.name];
+    if (v.typeMismatch) return "Введите e-mail вида name@mail.kz.";
+    if (v.patternMismatch) return "Введите телефон в формате +7 700 000 00 00.";
+    if (v.tooShort) return `Минимум ${field.minLength} символа.`;
+    if (v.rangeUnderflow || v.rangeOverflow) return "Укажите от 1 до 10 человек.";
+    return field.validationMessage;
 }
 
-function validateForm() {
-    let isValid = true;
-
-    if (nameField.value.trim() === "") {
-        setFieldError(nameField, "Пожалуйста, укажите ваше имя.");
-        isValid = false;
+function showError(field, message) {
+    const error=document.querySelector(`#${field.id}-error`);
+    error.textContent = message;
+    if (message === "") {
+        field.classList.remove("invalid");
     } else {
-        setFieldError(nameField, "");
+        field.classList.add("invalid");
     }
-
-    if (!isValidContact(contactField.value)) {
-        setFieldError(contactField, "Введите корректный e-mail, телефон или Telegram.");
-        isValid = false;
-    } else {
-        setFieldError(contactField, "");
-    }
-
-    const guests = Number(guestsField.value);
-    if (!Number.isInteger(guests) || guests < 1 || guests > 10) {
-        setFieldError(guestsField, "Укажите от 1 до 10 путешественников.");
-        isValid = false;
-    } else {
-        setFieldError(guestsField, "");
-    }
-
-    return isValid;
 }
 
-contactForm.addEventListener("input", (event) => {
-    const field = event.target;
-    if (field.matches("#name, #contact, #guests")) {
-        setFieldError(field, "");
-    }
+function validateField(field){
+    checkCustomRules(field);
+    showError(field, messageFor(field));
+}
 
-    if (field === wishesField) {
-        const length = wishesField.value.length;
-        wishesCounter.textContent = `${length} / 300`;
-        wishesCounter.classList.toggle("near-limit", length >= 270);
-    }
+fields.forEach((field)=>{
+    field.addEventListener("blur", ()=>validateField(field));
+    field.addEventListener("input", ()=>{
+        success.classList.add("hidden");
+        const error=document.querySelector(`#${field.id}-error`);
+        if(error.textContent!==""){
+            validateField(field);
+        }
+    });
 });
 
-contactForm.addEventListener("submit", (event) => {
+form.addEventListener("submit", (event)=>{
     event.preventDefault();
-    successMessage.textContent = "";
-
-    if (!validateForm()) {
-        contactForm.querySelector('[aria-invalid="true"]').focus();
+    fields.forEach(validateField);
+    if(!form.checkValidity()){
+        success.classList.add("hidden");
+        form.querySelector(".invalid").focus();
         return;
     }
 
-    contactForm.reset();
-    wishesCounter.textContent = "0 / 300";
-    wishesCounter.classList.remove("near-limit");
-    successMessage.textContent = "Спасибо! Заявка заполнена корректно. Мы скоро свяжемся с вами.";
+    success.classList.remove("hidden");
+    form.reset();
+    fields.forEach((field) => showError(field, ""));
+    updateCounter();
 });
+
+const wishes=document.querySelector("#wishes");
+const counter=document.querySelector("#wishes-counter");
+const maxLength=300;
+const warn=250;
+function updateCounter(){
+    const length=wishes.value.length;
+    counter.textContent = length+"/"+maxLength;
+    if(length>=warn){
+        counter.classList.add("red");
+    }else{
+        counter.classList.remove("red");
+    }
+}
+wishes.addEventListener("input", updateCounter);
