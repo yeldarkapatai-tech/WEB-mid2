@@ -162,6 +162,31 @@ a.contacts-value:hover{
     color: #8A9AA2;
 }
 
+.contacts-error,
+.contacts-counter {
+    display: block;
+    min-height: 1.25em;
+    margin: 5px 8px 0;
+    color: #A33B2B;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.contacts-counter {
+    color: #647782;
+    font-weight: 600;
+    text-align: right;
+}
+
+.contacts-counter.near-limit { color: #A33B2B; }
+
+.contacts-success {
+    min-height: 1.5em;
+    margin-top: 12px;
+    color: #16734A;
+    font-weight: 700;
+}
+
 .contacts-field input:focus,
 .contacts-field textarea:focus {
     outline: 3px solid #F2B33D;
@@ -174,7 +199,7 @@ a.contacts-value:hover{
 }
 
 
-@media(max-width: 1024px){
+@media(max-width: 1023px){
     .contacts-hero-inner{padding: 30px;}
     .contacts-hero-title{font-size: 1.8rem;}
     .contacts-card{padding: 30px;}
@@ -182,7 +207,7 @@ a.contacts-value:hover{
     .contacts-special-title{font-size: 1.8rem;}
     .contacts-special-text p{font-size: 1.2rem}
 }
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1023px) {
 
     .contacts-list {
         display: flex;
@@ -285,5 +310,7 @@ a.contacts-value:hover{
         margin-left: 0;
         padding-left: 0;
     }
-    
+
+    .contacts-error,
+    .contacts-counter { margin-left: 4px; margin-right: 4px; }
 }

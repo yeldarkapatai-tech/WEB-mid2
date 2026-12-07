@@ -261,6 +261,61 @@
     color: #E5F3F3;
 }
 
+.about-step-button {
+    align-self: flex-start;
+    margin-top: 16px;
+    padding: 9px 16px;
+    font-size: 0.8rem;
+}
+
+.about-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(8, 24, 32, 0.72);
+}
+
+.about-modal.open { display: flex; }
+
+.about-modal-panel {
+    position: relative;
+    width: min(100%, 560px);
+    padding: 36px;
+    border: 1px solid #D8E6E6;
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.about-modal-panel h2 {
+    margin: 0 40px 16px 0;
+    color: #163647;
+    font-size: 1.5rem;
+}
+
+.about-modal-panel p {
+    color: #536B78;
+    line-height: 1.8;
+}
+
+.about-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: 0;
+    background: transparent;
+    color: #163647;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.about-modal-open { overflow: hidden; }
+
 /* ПЛАНШЕТ: до 1023px */
 @media (max-width: 1023px) {
     .about-history,
@@ -315,4 +370,5 @@
     .about-step { gap: 14px; padding: 20px; border-radius: 22px; }
     .about-step:hover { transform: none; }
     .about-step-number { width: 44px; height: 44px; font-size: 0.95rem; }
+    .about-modal-panel { padding: 30px 22px; }
 }

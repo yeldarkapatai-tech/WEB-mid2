@@ -1,35 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacts</title>
+    <title>Контакты — Almaty Travel</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contacts.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/contacts.js" defer></script>
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
             <a href="index.html" class="logo">Almaty Travel</a>
-            <input type="checkbox" id="burger" class="burger-checkbox">
+            <input type="checkbox" id="burger" class="burger-checkbox" aria-controls="menu" aria-expanded="false">
             <label for="burger" class="burger" aria-label="Открыть меню">
                 <span></span>
                 <span></span>
                 <span></span>
             </label>
 
-            <nav class="nav">
+            <nav class="nav" id="menu">
                 <ul class="nav-list">
-                    <li><a href="index.html" class="nav-link " aria-current="page">Главная</a></li>
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
                     <li><a href="tours.html" class="nav-link">Туры</a></li>
-                    <li><a href="contacts.html" class="nav-link active">Контакты</a></li>
+                    <li><a href="about.html" class="nav-link">О нас</a></li>
+                    <li><a href="contacts.html" class="nav-link active" aria-current="page">Контакты</a></li>
                 </ul>
             </nav>
 
+            <button type="button" id="theme-button" class="theme-button" aria-label="Переключить тему">Тёмная тема</button>
             <a href="tel:+77270000000" class="header-phone">+7 727 000 00 00</a>
         </div>
     </header>
@@ -39,7 +43,7 @@
             <div class="container contacts-hero-inner">
                 <h1 class="contacts-hero-title">Контакты</h1>
                 <p class="contacts-hero-text">
-                    Свяжитесь с нами удобным для вас способом.Мы всегда рады помочь
+                    Свяжитесь с нами удобным для вас способом. Мы всегда рады помочь
                 вам с организацией незабываемого путешествия!
                 </p>
             </div>
@@ -70,7 +74,7 @@
                                 <h3>E-mail</h3>
                                 <p>Напишите нам на почту</p>
                             </div>
-                            <a href="mailto:hello@kompas.kz" class="contacts-value">almatytravel@narxoz.kz</a>
+                            <a href="mailto:almatytravel@narxoz.kz" class="contacts-value">almatytravel@narxoz.kz</a>
                         </article>
 
                         <article class="contacts-item">
@@ -117,24 +121,34 @@
                         <h2 class="contacts-special-title">Хотите что-то особенное?</h2>
                         <p>Подготовим для вас индивидуальный тур, который запомнится надолго и оставит незабываемые впечатления</p>
                     </div>
-                    <form class="contacts-special-form" action="#" method="post">
+                    <form class="contacts-special-form" action="#" method="post" novalidate>
                         <div class="contacts-form-row">
                             <div class="contacts-field">
                                 <label for="name">Имя</label>
-                                <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+                                <input type="text" id="name" name="name" placeholder="Ваше имя" aria-describedby="name-error" required>
+                                <small class="contacts-error" id="name-error" aria-live="polite"></small>
                             </div>
                             <div class="contacts-field">
-                                <label for="contact">Телефон или Telegram (@username)</label>
-                                <input type="text" name="contact" id="contact" placeholder="+7" required> 
+                                <label for="contact">Телефон, e-mail или Telegram (@username)</label>
+                                <input type="text" name="contact" id="contact" placeholder="+7 700 000 00 00" aria-describedby="contact-error" required>
+                                <small class="contacts-error" id="contact-error" aria-live="polite"></small>
                             </div>
                         </div>
 
                         <div class="contacts-field">
+                            <label for="guests">Количество путешественников (1–10)</label>
+                            <input type="number" name="guests" id="guests" min="1" max="10" inputmode="numeric" aria-describedby="guests-error" required>
+                            <small class="contacts-error" id="guests-error" aria-live="polite"></small>
+                        </div>
+
+                        <div class="contacts-field">
                             <label for="wishes">Пожелания к путешествию</label>
-                            <textarea name="wishes" id="wishes" rows="6" placeholder="Морское приключение на аквабайках с барбекю и виски на 10 человек"></textarea>
+                            <textarea name="wishes" id="wishes" rows="6" maxlength="300" aria-describedby="wishes-count" placeholder="Расскажите о путешествии мечты"></textarea>
+                            <small class="contacts-counter" id="wishes-count" aria-live="polite">0 / 300</small>
                         </div>
 
                         <button type="submit" class="button contacts-submit">Разработать тур</button>
+                        <p class="contacts-success" id="form-success" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -152,17 +166,19 @@
                 <h4 class="footer-title">Страницы</h4>
                 <a href="index.html">Главная</a>
                 <a href="tours.html">Туры</a>
+                <a href="about.html">О нас</a>
                 <a href="contacts.html">Контакты</a>
             </div>
             <div class="footer-col">
                 <h4 class="footer-title">Связаться</h4>
                 <a href="tel:+77270000000">+7 727 000 00 00</a>
-                <a href="mailto:hello@kompas.kz">almatytravel@narxoz.kz</a>
+                <a href="mailto:almatytravel@narxoz.kz">almatytravel@narxoz.kz</a>
                 <a href="https://www.instagram.com/">Instagram</a>
                 <a href="https://www.tiktok.com/">TikTok</a>
             </div>
         </div>
     </footer>
+    <button type="button" id="top-button" class="top-button" aria-label="Наверх">↑</button>
 
 </body>
 </html>

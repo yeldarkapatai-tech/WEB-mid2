@@ -4,7 +4,7 @@
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta content="Компас — туры и путешествия в Таиланд, Дубай, Майами и другие страны." name="description"/>
+  <meta content="Almaty Travel — туры и путешествия в Таиланд, Дубай, Майами и другие страны." name="description"/>
   <title>
    Туры — Almaty Travel
   </title>
@@ -13,6 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/tours.css" rel="stylesheet"/>
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/tours.js" defer></script>
   <!-- 2-Адам: стили для этой страницы — css/tours.css -->
  </head>
  <body>
@@ -24,7 +27,7 @@
      Almaty Travel
     </a>
     <!-- Меню для телефона работает через CSS, без JavaScript. -->
-    <input class="burger-checkbox" id="burger" type="checkbox"/>
+    <input aria-controls="menu" aria-expanded="false" class="burger-checkbox" id="burger" type="checkbox"/>
     <label aria-label="Открыть меню" class="burger" for="burger">
      <span>
      </span>
@@ -33,7 +36,7 @@
      <span>
      </span>
     </label>
-    <nav class="nav">
+    <nav class="nav" id="menu">
      <ul class="nav-list">
       <li>
        <a class="nav-link" href="index.html">
@@ -57,13 +60,14 @@
       </li>
      </ul>
     </nav>
+    <button aria-label="Переключить тему" class="theme-button" id="theme-button" type="button">Тёмная тема</button>
     <a class="header-phone" href="tel:+77270000000">
      +7 727 000 00 00
     </a>
    </div>
   </header>
   <main>
-   <!-- 2-Адам: Туры — Компас — начало основной части страницы. -->
+   <!-- 2-Адам: Туры — Almaty Travel — начало основной части страницы. -->
    <section class="tours-catalog">
     <div class="container">
      <p class="tours-eyebrow">
@@ -79,170 +83,26 @@
       Море, большие города и древние площади. Выберите направление,
                     а даты, отель и перелёт мы подберём под вас.
      </p>
-     <div class="tours-list">
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Пляж и море в Таиланде" src="img/hero-thailand.jpg"/>
-        <span class="tours-tag">
-         Азия
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Таиланд
-        </h3>
-        <p class="tours-meta">
-         8 ночей · перелёт включён
-        </p>
-        <p class="tours-text">
-         Бирюзовые бухты, острова и спокойный пляжный отдых в тёплом море.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 420 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Дубай" src="img/dubai-backup.png"/>
-        <span class="tours-tag">
-         ОАЭ
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Дубай
-        </h3>
-        <p class="tours-meta">
-         6 ночей · отель 4★
-        </p>
-        <p class="tours-text">
-         Небоскрёбы, пляжи Джумейры и шопинг. Яркий отпуск в большом городе.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 380 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Майами" src="img/miami-backup.png"/>
-        <span class="tours-tag">
-         США
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Майами
-        </h3>
-        <p class="tours-meta">
-         8 ночей · перелёт с пересадкой
-        </p>
-        <p class="tours-text">
-         Океан, пальмы и атмосфера Саут-Бич. Для тех, кто мечтает о США.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 850 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Иллюстрация Турции" src="img/turkey.jpg"/>
-        <span class="tours-tag">
-         Средиземноморье
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Турция
-        </h3>
-        <p class="tours-meta">
-         7 ночей · «всё включено»
-        </p>
-        <p class="tours-text">
-         Тёплое море, отель на первой линии и экскурсии по желанию.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 310 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Иллюстрация Грузии" src="img/georgia.jpg"/>
-        <span class="tours-tag">
-         Кавказ
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Грузия
-        </h3>
-        <p class="tours-meta">
-         5 дней · экскурсии
-        </p>
-        <p class="tours-text">
-         Старый Тбилиси, горы и грузинское вино. Короткая поездка на выходные.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 195 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Иллюстрация Самарканда" src="img/samarkand.jpg"/>
-        <span class="tours-tag">
-         Узбекистан
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Самарканд
-        </h3>
-        <p class="tours-meta">
-         4 дня · скоростной поезд
-        </p>
-        <p class="tours-text">
-         Площадь Регистан и восточные базары. Поездка с местным гидом.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 160 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
+     <div aria-label="Поиск и фильтр туров" class="tours-controls">
+      <label class="tours-search-label" for="tours-search">Поиск по названию или региону</label>
+      <input autocomplete="off" class="tours-search" id="tours-search" type="search" placeholder="Например, Таиланд"/>
+      <div aria-label="Фильтр по типу отдыха" class="tours-filters">
+       <button aria-pressed="true" class="tours-filter active" data-category="all" type="button">Все</button>
+       <button aria-pressed="false" class="tours-filter" data-category="beach" type="button">Пляж</button>
+       <button aria-pressed="false" class="tours-filter" data-category="city" type="button">Города</button>
+       <button aria-pressed="false" class="tours-filter" data-category="nature" type="button">Природа</button>
+      </div>
+      <label class="tours-sort-label" for="tours-sort">Сортировка</label>
+      <select class="tours-sort" id="tours-sort">
+       <option value="default">По умолчанию</option>
+       <option value="price-asc">Сначала дешевле</option>
+       <option value="price-desc">Сначала дороже</option>
+       <option value="name-asc">По названию: А–Я</option>
+       <option value="name-desc">По названию: Я–А</option>
+      </select>
      </div>
+     <div aria-live="polite" class="tours-list" id="tours-list"></div>
+     <p class="tours-empty" id="tours-empty">По вашему запросу туров не найдено.</p>
     </div>
    </section>
    <section class="tours-dates">
@@ -460,7 +320,7 @@
      <a href="tel:+77270000000">
       +7 727 000 00 00
      </a>
-     <a href="mailto:hello@kompas.kz">
+     <a href="mailto:almatytravel@narxoz.kz">
       almatytravel@narxoz.kz
      </a>
      <a href="https://www.instagram.com/">
@@ -472,6 +332,7 @@
     </div>
    </div>
   </footer>
+  <button aria-label="Наверх" class="top-button" id="top-button" type="button">↑</button>
  </body>
 </html>
 

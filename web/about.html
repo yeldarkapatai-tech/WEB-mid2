@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/about.css" rel="stylesheet"/>
+  <script src="js/common.js" defer></script>
+  <script src="js/about.js" defer></script>
   <!-- 3-Адам: стили для этой страницы — css/about.css -->
  </head>
  <body>
@@ -24,7 +26,7 @@
      Almaty Travel
     </a>
     <!-- Меню для телефона работает через CSS, без JavaScript. -->
-    <input class="burger-checkbox" id="burger" type="checkbox"/>
+    <input aria-controls="menu" aria-expanded="false" class="burger-checkbox" id="burger" type="checkbox"/>
     <label aria-label="Открыть меню" class="burger" for="burger">
      <span>
      </span>
@@ -33,7 +35,7 @@
      <span>
      </span>
     </label>
-    <nav class="nav">
+    <nav class="nav" id="menu">
      <ul class="nav-list">
       <li>
        <a class="nav-link" href="index.html">
@@ -57,13 +59,14 @@
       </li>
      </ul>
     </nav>
+    <button aria-label="Переключить тему" class="theme-button" id="theme-button" type="button">Тёмная тема</button>
     <a class="header-phone" href="tel:+77270000000">
      +7 727 000 00 00
     </a>
    </div>
   </header>
   <main>
-   <!-- 3-Адам: О нас — Компас — начало основной части страницы. -->
+   <!-- 3-Адам: О нас — Almaty Travel — начало основной части страницы. -->
    <section class="section about-history">
     <div class="container">
      <p class="about-eyebrow">
@@ -144,6 +147,7 @@
                                 бюджет и что для вас идеальный отдых. Никаких
                                 готовых шаблонов.
         </p>
+        <button class="about-step-button button" data-title="Слушаем, а не продаём" data-text="Расскажите о своём идеальном отпуске, компании, бюджете и пожеланиях. Менеджер подберёт варианты под ваш запрос." type="button">Подробнее</button>
        </div>
       </li>
       <li class="about-step">
@@ -158,6 +162,7 @@
          Предлагаем два-три маршрута с понятной разницей в цене
                                 и впечатлениях, чтобы вы выбирали, а не гадали.
         </p>
+        <button class="about-step-button button" data-title="Подбираем варианты" data-text="Мы сравним направления, даты и варианты размещения, чтобы вы могли выбрать поездку по впечатлениям и бюджету." type="button">Подробнее</button>
        </div>
       </li>
       <li class="about-step">
@@ -172,6 +177,7 @@
          Называем итоговую стоимость сразу: перелёт, отель,
                                 трансфер, страховка. Всё прописываем в договоре.
         </p>
+        <button class="about-step-button button" data-title="Считаем честно" data-text="Перед бронированием вы получите понятную смету с основными расходами и условиями поездки." type="button">Подробнее</button>
        </div>
       </li>
       <li class="about-step">
@@ -186,6 +192,7 @@
          Напоминаем про документы, визы и страховку, делимся
                                 советами по погоде, одежде и местным правилам.
         </p>
+        <button class="about-step-button button" data-title="Готовим к поездке" data-text="Перед вылетом мы поможем проверить документы и поделимся полезными рекомендациями для выбранного направления." type="button">Подробнее</button>
        </div>
       </li>
       <li class="about-step">
@@ -200,9 +207,17 @@
          Если что-то пошло не так в пути, вы пишете или звоните
                                 своему менеджеру, и мы решаем вопрос вместе с партнёрами.
         </p>
+        <button class="about-step-button button" data-title="Остаёмся на связи" data-text="Во время путешествия вы можете обратиться к своему менеджеру за помощью и подсказками." type="button">Подробнее</button>
        </div>
       </li>
      </ol>
+    </div>
+   </section>
+   <section aria-hidden="true" aria-labelledby="about-modal-title" aria-modal="true" class="about-modal" id="about-modal" role="dialog">
+    <div class="about-modal-panel">
+     <button aria-label="Закрыть окно" class="about-modal-close" id="about-modal-close" type="button">×</button>
+     <h2 id="about-modal-title"></h2>
+     <p id="about-modal-text"></p>
     </div>
    </section>
    <!-- 3-Адам: конец основной части страницы. -->
@@ -245,7 +260,7 @@
      <a href="tel:+77270000000">
       +7 727 000 00 00
      </a>
-     <a href="mailto:hello@kompas.kz">
+     <a href="mailto:almatytravel@narxoz.kz">
       almatytravel@narxoz.kz
      </a>
      <a href="https://www.instagram.com/">
@@ -257,6 +272,7 @@
     </div>
    </div>
   </footer>
+  <button aria-label="Наверх" class="top-button" id="top-button" type="button">↑</button>
  </body>
 </html>
 

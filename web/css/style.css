@@ -45,6 +45,8 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 
 /* Общий header */
 .header {
+    position: relative;
+    z-index: 20;
     background-color: #FFFFFF;
     border-bottom: 1px solid #DCE7EA;
 }
@@ -71,6 +73,16 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 .header-phone { font-weight: 700; color: #0E5E6F; }
 .burger-checkbox { display: none; }
 .burger { display: none; }
+.theme-button {
+    padding: 9px 14px;
+    border: 1px solid #DCE7EA;
+    border-radius: 999px;
+    background: #F7FAFB;
+    color: #1D2B3A;
+    font: 700 0.8rem "Manrope", Arial, sans-serif;
+    cursor: pointer;
+}
+.theme-button:hover { border-color: #F2B33D; }
 
 /* Общий footer */
 .footer {
@@ -89,7 +101,182 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 .footer-title { font-size: 1rem; margin-bottom: 4px; }
 .footer a:hover { color: #F2B33D; }
 
-@media (max-width: 1024px) {
+.top-button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 30;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #0E5E6F;
+    color: #FFFFFF;
+    font-size: 1.4rem;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+.top-button.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #F2B33D;
+    outline-offset: 3px;
+}
+
+/* R2: основные компоненты сайта используют тёмную палитру по переключателю темы. */
+body.dark {
+    color: #E5EEF1;
+    background-color: #14232F;
+}
+body.dark .header,
+body.dark .nav {
+    background-color: #1D303C;
+    border-color: #38505C;
+}
+body.dark .logo,
+body.dark .header-phone,
+body.dark .nav-link {
+    color: #E5EEF1;
+}
+body.dark .theme-button {
+    border-color: #52717F;
+    background: #14232F;
+    color: #E5EEF1;
+}
+body.dark .burger span { background-color: #E5EEF1; }
+body.dark .footer { background-color: #0D1921; }
+body.dark .home-hero,
+body.dark .home-destinations,
+body.dark .home-why,
+body.dark .home-review,
+body.dark .tours-catalog,
+body.dark .tours-dates,
+body.dark .about-history,
+body.dark .about-process,
+body.dark .contacts-hero,
+body.dark .contacts-main,
+body.dark .contacts-request {
+    background: #14232F;
+}
+body.dark .home-section-title,
+body.dark .home-hero-title,
+body.dark .tours-title,
+body.dark .tours-subtitle,
+body.dark .about-title,
+body.dark .about-subtitle,
+body.dark .about-heading,
+body.dark .about-step-body h3,
+body.dark .contacts-hero-title,
+body.dark .contacts-card-title,
+body.dark .contacts-special-title {
+    color: #EAF2F4;
+}
+body.dark .home-eyebrow,
+body.dark .tours-eyebrow,
+body.dark .about-eyebrow {
+    color: #9BD3D7;
+}
+body.dark .home-hero-description,
+body.dark .home-hero-details,
+body.dark .home-destinations-intro,
+body.dark .home-review-quote,
+body.dark .home-review-author,
+body.dark .about-intro,
+body.dark .about-text p,
+body.dark .about-step-body p,
+body.dark .tours-intro,
+body.dark .tours-text,
+body.dark .contacts-hero-text,
+body.dark .contacts-info p,
+body.dark .contacts-special-text p {
+    color: #C0CFD5;
+}
+body.dark .home-hero-photo-top,
+body.dark .home-hero-photo-bottom,
+body.dark .home-why-card,
+body.dark .tours-card,
+body.dark .tours-tag,
+body.dark .tours-table-wrap,
+body.dark .about-row:not(.about-row-reverse),
+body.dark .about-step,
+body.dark .contacts-hero-inner,
+body.dark .contacts-card,
+body.dark .contacts-special,
+body.dark .about-modal-panel {
+    border-color: #38505C;
+    background-color: #1D303C;
+    color: #E5EEF1;
+}
+body.dark .about-modal-panel h2,
+body.dark .about-modal-close { color: #E5EEF1; }
+body.dark .home-hero-photo-bottom span,
+body.dark .home-hero-photo-bottom strong,
+body.dark .home-why-card h3,
+body.dark .home-why-card p,
+body.dark .tours-name,
+body.dark .tours-price,
+body.dark .tours-meta,
+body.dark .tours-tag,
+body.dark .tours-table td,
+body.dark .tours-table td:first-child,
+body.dark .tours-link,
+body.dark .about-step-number,
+body.dark .contacts-info h3,
+body.dark .contacts-value {
+    color: #E5EEF1;
+}
+body.dark .tours-table th { background: #0E5E6F; }
+body.dark .tours-table tbody tr:nth-child(even) { background: #203843; }
+body.dark .tours-table tbody tr:hover { background: #304651; }
+body.dark .tours-search,
+body.dark .tours-sort,
+body.dark .tours-filter {
+    border-color: #52717F;
+    background: #1D303C;
+    color: #E5EEF1;
+}
+body.dark .tours-filter.active,
+body.dark .tours-filter:hover {
+    border-color: #0E7A86;
+    background: #0E5E6F;
+}
+body.dark .tours-search-label,
+body.dark .tours-sort-label,
+body.dark .tours-note {
+    color: #C0CFD5;
+}
+body.dark .tours-empty {
+    border-color: #38505C;
+    background: #1D303C;
+    color: #C0CFD5;
+}
+body.dark .contacts-field,
+body.dark .contacts-field label {
+    color: #C0CFD5;
+}
+body.dark .contacts-field input,
+body.dark .contacts-field textarea,
+body.dark .contacts-field select {
+    border-color: #52717F;
+    background: #14232F;
+    color: #E5EEF1;
+}
+body.dark .nav-link:hover,
+body.dark .nav-link.active { border-bottom-color: #F2B33D; }
+
+@media (max-width: 1023px) {
     .header-phone { display: none; }
 }
 
@@ -128,13 +315,16 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
         padding: 8px 0 16px;
     }
     .nav-link { display: block; padding: 14px 0; }
-    .burger-checkbox:checked ~ .nav { display: block; }
+    .burger-checkbox:checked ~ .nav,
+    .nav.open { display: block; }
+    .theme-button { padding: 7px 10px; font-size: 0.7rem; }
     .footer-inner {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
     .footer-col { align-items: center; }
+    .top-button { right: 16px; bottom: 16px; }
 }
 
 /* Общая мелкая настройка адаптива для четырёх пунктов меню. */
