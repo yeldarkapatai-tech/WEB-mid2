@@ -12,7 +12,7 @@ Topic: Multi-page responsive website for the travel agency Almaty Travel
 |---|---|---|
 | Yeldar | R1 · Burger menu (`js/common.js`) | Modal window on About page (`js/about.js`) |
 | Miko | R2 · Dark / light theme (`js/common.js`) | Scroll-to-top button (`js/script.js`) |
-| Seisembay Asylbek | R3 · Tour cards from data with search/filter (`js/data.js`, `js/tours.js`) | — |
+| Seisembay Asylbek | R3 · Tour cards from data with search/filter (`js/data.js`, `js/tours.js`) | card sorting ('js/data.js') |
 | Alikhan | R4 · Contact form validation (`js/contacts.js`) | Character counter (`js/contacts.js`) |
 
 ## Pages
