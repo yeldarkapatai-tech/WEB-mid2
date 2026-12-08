@@ -64,13 +64,31 @@
                     </div>
                 </div>
 
+                <!-- Счётчик найденных туров и сортировка -->
+                <div class="tours-status">
+                    <p class="tours-count" id="tours-count" aria-live="polite"></p>
+                    <label class="tours-sort" for="tours-sort">
+                        Сортировка:
+                        <select id="tours-sort" class="tours-sort-select">
+                            <option value="default">По умолчанию</option>
+                            <option value="price-asc">Сначала дешёвые</option>
+                            <option value="price-desc">Сначала дорогие</option>
+                            <option value="name">По названию (А–Я)</option>
+                        </select>
+                    </label>
+                </div>
+
                 <!-- Карточки создаёт js/tours.js из массива в js/data.js -->
                 <div class="tours-list" id="tours-list"></div>
-                <p class="tours-empty" id="tours-empty">Ничего не найдено. Попробуйте другой запрос.</p>
+
+                <div class="tours-empty" id="tours-empty">
+                    <p>Ничего не найдено. Попробуйте другой запрос.</p>
+                    <button type="button" class="tours-reset" id="tours-reset">Сбросить фильтры</button>
+                </div>
             </div>
         </section>
 
-        <!-- 2. БЛИЖАЙШИЕ ДАТЫ: таблица, на телефоне прокручивается внутри обёртки -->
+        <!-- 2. БЛИЖАЙШИЕ ДАТЫ: строки создаёт js/tours.js из массива departures в js/data.js -->
         <section class="tours-dates">
             <div class="container">
                 <p class="tours-eyebrow">РАСПИСАНИЕ</p>
@@ -88,56 +106,7 @@
                                 <th></th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>Самарканд</td>
-                                <td>6–9 ноября</td>
-                                <td>4 дня</td>
-                                <td>9</td>
-                                <td>160 000 ₸</td>
-                                <td><a href="contacts.html" class="tours-link">Записаться</a></td>
-                            </tr>
-                            <tr>
-                                <td>Грузия</td>
-                                <td>14–19 ноября</td>
-                                <td>5 дней</td>
-                                <td>12</td>
-                                <td>195 000 ₸</td>
-                                <td><a href="contacts.html" class="tours-link">Записаться</a></td>
-                            </tr>
-                            <tr>
-                                <td>Турция</td>
-                                <td>20–27 ноября</td>
-                                <td>7 ночей</td>
-                                <td>14</td>
-                                <td>310 000 ₸</td>
-                                <td><a href="contacts.html" class="tours-link">Записаться</a></td>
-                            </tr>
-                            <tr>
-                                <td>Дубай</td>
-                                <td>4–10 декабря</td>
-                                <td>6 ночей</td>
-                                <td>6</td>
-                                <td>380 000 ₸</td>
-                                <td><a href="contacts.html" class="tours-link">Записаться</a></td>
-                            </tr>
-                            <tr>
-                                <td>Таиланд</td>
-                                <td>12–20 декабря</td>
-                                <td>8 ночей</td>
-                                <td>8</td>
-                                <td>420 000 ₸</td>
-                                <td><a href="contacts.html" class="tours-link">Записаться</a></td>
-                            </tr>
-                            <tr>
-                                <td>Майами</td>
-                                <td>27 декабря – 4 января</td>
-                                <td>8 ночей</td>
-                                <td>4</td>
-                                <td>850 000 ₸</td>
-                                <td><a href="contacts.html" class="tours-link">Записаться</a></td>
-                            </tr>
-                        </tbody>
+                        <tbody id="tours-dates-body"></tbody>
                     </table>
                 </div>
             </div>
